@@ -1,0 +1,180 @@
+/* ===== AMULETS STYLES ===== */
+
+.amulet-inventory {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  padding: 40px 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.inventory-header {
+  text-align: center;
+  color: white;
+  margin-bottom: 50px;
+}
+
+.inventory-header h2 {
+  font-size: 2.5em;
+  margin: 0;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.inventory-header p {
+  font-size: 1.2em;
+  margin-top: 10px;
+  opacity: 0.95;
+}
+
+.amulets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.amulet-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.amulet-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+
+.amulet-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+.amulet-card:hover::before {
+  left: 100%;
+}
+
+.amulet-visual {
+  position: relative;
+  margin-bottom: 15px;
+}
+
+.amulet-icon {
+  font-size: 4em;
+  display: block;
+}
+
+.amulet-quantity {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: #FF6B6B;
+  color: white;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.1em;
+  box-shadow: 0 3px 10px rgba(255, 107, 107, 0.4);
+}
+
+.amulet-details {
+  text-align: center;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.amulet-details h4 {
+  font-size: 1.2em;
+  margin: 0 0 8px;
+  color: #333;
+}
+
+.amulet-effect {
+  font-size: 0.9em;
+  color: #666;
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+
+.amulet-rarity {
+  margin-bottom: 12px;
+}
+
+.rarity {
+  padding: 6px 12px;
+  border-radius: 50px;
+  font-size: 0.8em;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.rarity.común {
+  background: #e0e0e0;
+  color: #333;
+}
+
+.rarity.raro {
+  background: #64B5F6;
+  color: white;
+}
+
+.rarity.épico {
+  background: #BA68C8;
+  color: white;
+}
+
+.rarity.legendario {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  color: white;
+}
+
+.use-amulet-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.use-amulet-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+}
+
+@media (max-width: 768px) {
+  .amulets-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .amulet-card {
+    padding: 15px;
+  }
+
+  .amulet-icon {
+    font-size: 3em;
+  }
+}

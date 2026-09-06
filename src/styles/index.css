@@ -1,0 +1,246 @@
+/* ===== HOME PAGE STYLES ===== */
+
+.home-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  font-family: 'Poppins', sans-serif;
+}
+
+/* NAVBAR */
+
+.navbar {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.navbar-brand h1 {
+  margin: 0;
+  color: #333;
+  font-size: 1.8em;
+}
+
+.tagline {
+  font-size: 0.75em;
+  color: #667eea;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.navbar-menu {
+  display: flex;
+  gap: 20px;
+}
+
+.navbar-menu button {
+  background: transparent;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 0.95em;
+  font-weight: 600;
+  transition: all 0.3s;
+  color: #333;
+}
+
+.navbar-menu button:hover {
+  background: #f5f5f5;
+}
+
+.navbar-menu button.active {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.home-section {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* HERO BANNER */
+
+.hero-banner {
+  background: white;
+  border-radius: 30px;
+  padding: 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 50px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+  min-height: 300px;
+}
+
+.hero-content {
+  flex: 1;
+}
+
+.hero-content h2 {
+  font-size: 2.5em;
+  color: #333;
+  margin: 0 0 20px;
+}
+
+.hero-content p {
+  font-size: 1.1em;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.cta-button {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  padding: 18px 50px;
+  font-size: 1.1em;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+}
+
+.hero-graphic {
+  flex: 1;
+  position: relative;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floating-planet,
+.floating-mascot,
+.floating-star {
+  font-size: 4em;
+  position: absolute;
+  animation: float 3s ease-in-out infinite;
+}
+
+.floating-planet {
+  animation-delay: 0s;
+  top: 20%;
+  left: 10%;
+}
+
+.floating-mascot {
+  animation-delay: 1s;
+  top: 50%;
+  right: 10%;
+}
+
+.floating-star {
+  animation-delay: 2s;
+  top: 10%;
+  right: 20%;
+  font-size: 2em;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* STATS SECTION */
+
+.stats-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+/* ACHIEVEMENTS SECTION */
+
+.achievements-section {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.achievements-section h2 {
+  margin: 0 0 25px;
+  color: #333;
+  font-size: 1.8em;
+}
+
+.achievements-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+/* TOURNAMENT SECTION */
+
+.tournament-section {
+  margin-top: 20px;
+}
+
+/* FOOTER */
+
+.footer {
+  text-align: center;
+  padding: 30px;
+  color: white;
+  margin-top: 40px;
+}
+
+@media (max-width: 968px) {
+  .navbar {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .navbar-menu {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-banner {
+    flex-direction: column;
+    gap: 30px;
+    padding: 30px;
+  }
+
+  .hero-content h2 {
+    font-size: 2em;
+  }
+
+  .stats-section {
+    grid-template-columns: 1fr;
+  }
+}

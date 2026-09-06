@@ -1,5 +1,5 @@
 import "./App.css";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getFirebaseStatus, readCloudProfile, saveCloudProfile } from "./firebaseRealtime";
 import { loginWithEmail, logoutFirebaseUser, registerWithEmail, signInWithGoogleAccount } from "./firebaseAuth";
 
@@ -66,6 +66,19 @@ const niveles = [
     recompensa: 25,
     xp: 20,
     dato: "Júpiter es tan grande que cabrían más de 1.300 Tierras dentro de él.",
+    planeta: "NOVA",
+    unidad: "Unidad 1: El universo",
+    descripcion: "Explora el sistema solar y entiende cómo se organizan los grandes mundos del espacio.",
+    subniveles: [
+      { nombre: "Conceptos básicos", icono: "🌠", descripcion: "Entiende qué hace especial a cada planeta." },
+      { nombre: "Galaxias", icono: "✨", descripcion: "Relaciona movimientos y tamaños en el sistema solar." },
+      { nombre: "Estrellas", icono: "⭐", descripcion: "Reconoce la escala del universo." },
+    ],
+    misionFinal: {
+      titulo: "Misión espacial",
+      descripcion: "Usa todo lo aprendido para resolver la última señal del sistema solar.",
+    },
+    microdato: "La luz del Sol tarda alrededor de 8 minutos y 20 segundos en llegar a la Tierra.",
   },
   {
     id: 2,
@@ -77,6 +90,19 @@ const niveles = [
     recompensa: 30,
     xp: 25,
     dato: "La luz ayuda a las plantas a producir su alimento mediante fotosíntesis.",
+    planeta: "GAIA",
+    unidad: "Unidad 2: Vida y ecosistemas",
+    descripcion: "Descubre qué necesita la vida para crecer, respirar y sostener un ecosistema saludable.",
+    subniveles: [
+      { nombre: "Biología básica", icono: "🌿", descripcion: "Revisa qué hace vivir a una planta." },
+      { nombre: "Ecosistemas", icono: "🌍", descripcion: "Conecta especies, luz y agua." },
+      { nombre: "Crecimiento", icono: "🌱", descripcion: "Entiende patrones de vida y reacción al entorno." },
+    ],
+    misionFinal: {
+      titulo: "Misión de Gaia",
+      descripcion: "Reconoce cómo un ecosistema responde a la luz, el agua y la vida que lo habita.",
+    },
+    microdato: "Las plantas liberan oxígeno durante la fotosíntesis y ayudan a mantener la vida en la Tierra.",
   },
   {
     id: 3,
@@ -88,6 +114,19 @@ const niveles = [
     recompensa: 40,
     xp: 30,
     dato: "Cuando un cometa se acerca al Sol, parte de su hielo se transforma en gas y forma una cola.",
+    planeta: "NOVA",
+    unidad: "Unidad 3: Objetos del espacio",
+    descripcion: "Descubre cómo viajan los cometas y qué revelan sobre el origen del sistema solar.",
+    subniveles: [
+      { nombre: "Composición", icono: "🧊", descripcion: "Identifica qué elementos forman un cometa." },
+      { nombre: "Impacto solar", icono: "☀️", descripcion: "Relaciona la cercanía al Sol con la cola del cometa." },
+      { nombre: "Recorrido orbital", icono: "🛰️", descripcion: "Entiende el movimiento a través del espacio." },
+    ],
+    misionFinal: {
+      titulo: "Traza del cometa",
+      descripcion: "Usa la composición y el movimiento del cometa para resolver el último desafío.",
+    },
+    microdato: "Los cometas tienen colas que crecen cuando se calientan cerca del Sol.",
   },
   {
     id: 4,
@@ -99,6 +138,19 @@ const niveles = [
     recompensa: 45,
     xp: 30,
     dato: "Los microscopios permiten ver células, bacterias y detalles invisibles a simple vista.",
+    planeta: "NOVA",
+    unidad: "Unidad 4: Experimentación",
+    descripcion: "Aprende a observar, medir y descubrir con herramientas científicas.",
+    subniveles: [
+      { nombre: "Observación", icono: "🔍", descripcion: "Detén tu atención en detalles clave." },
+      { nombre: "Herramientas", icono: "🧰", descripcion: "Relaciona cada instrumento con su función." },
+      { nombre: "Prueba", icono: "⚗️", descripcion: "Evalúa evidencia para llegar a una conclusión." },
+    ],
+    misionFinal: {
+      titulo: "Laboratorio secreto",
+      descripcion: "Combina observación, prueba y análisis para resolver la última incógnita.",
+    },
+    microdato: "Los microscopios permiten observar detalles miles de veces más pequeños de lo que vemos a simple vista.",
   },
   {
     id: 5,
@@ -110,6 +162,19 @@ const niveles = [
     recompensa: 50,
     xp: 35,
     dato: "La energía solar aprovecha la luz del Sol y no se agota con el uso diario.",
+    planeta: "NOVA",
+    unidad: "Unidad 5: Fuentes energéticas",
+    descripcion: "Conoce cómo la energía puede renovarse y mejorar la forma en que vivimos.",
+    subniveles: [
+      { nombre: "Renovables", icono: "🌞", descripcion: "Reconoce fuentes que se regeneran." },
+      { nombre: "Transformación", icono: "🔌", descripcion: "Entiende cómo llega la energía a las personas." },
+      { nombre: "Ahorro", icono: "💡", descripcion: "Relaciona el uso consciente con la tecnología." },
+    ],
+    misionFinal: {
+      titulo: "Estación de energía",
+      descripcion: "Aplica lo aprendido para restaurar la energía del módulo.",
+    },
+    microdato: "La energía solar es una fuente renovable porque la luz del Sol llega de forma continua al planeta.",
   },
   {
     id: 6,
@@ -121,6 +186,19 @@ const niveles = [
     recompensa: 60,
     xp: 40,
     dato: "Resolver paso a paso ayuda a evitar errores: 3 + 2 = 5.",
+    planeta: "MATHION",
+    unidad: "Unidad 6: Patrones y lógica",
+    descripcion: "Observa secuencias y usa el razonamiento para resolver problemas con precisión.",
+    subniveles: [
+      { nombre: "Series", icono: "🔢", descripcion: "Detecta cómo cambia una secuencia." },
+      { nombre: "Pensamiento", icono: "🧩", descripcion: "Construye soluciones paso a paso." },
+      { nombre: "Razonamiento", icono: "📐", descripcion: "Conecta los datos con la respuesta correcta." },
+    ],
+    misionFinal: {
+      titulo: "Señal lógica",
+      descripcion: "Resuelve la secuencia para abrir el siguiente portal del viaje.",
+    },
+    microdato: "Cuando una secuencia tiene un patrón, resolverla paso a paso reduce errores y acelera el análisis.",
   },
   {
     id: 7,
@@ -132,6 +210,19 @@ const niveles = [
     recompensa: 65,
     xp: 42,
     dato: "Los océanos cubren cerca del 71% de la superficie del planeta.",
+    planeta: "ATLAS",
+    unidad: "Unidad 7: Aguas del planeta",
+    descripcion: "Reconoce la importancia de los océanos y cómo influyen en clima, vida y geografía.",
+    subniveles: [
+      { nombre: "Superficie", icono: "🌐", descripcion: "Compara océanos, continentes y paisajes." },
+      { nombre: "Clima", icono: "🌤️", descripcion: "Entiende cómo regulan el calor del planeta." },
+      { nombre: "Vida marina", icono: "🐠", descripcion: "Relaciona el océano con la biodiversidad." },
+    ],
+    misionFinal: {
+      titulo: "Ruta oceánica",
+      descripcion: "Aplica tus conocimientos para seguir la ruta del océano escondido.",
+    },
+    microdato: "Los océanos cubren alrededor del 71% de la superficie terrestre y regulan el clima global.",
   },
   {
     id: 8,
@@ -143,6 +234,19 @@ const niveles = [
     recompensa: 70,
     xp: 45,
     dato: "El corazón funciona como una bomba que impulsa la sangre todo el tiempo.",
+    planeta: "GAIA",
+    unidad: "Unidad 8: Cuerpo humano",
+    descripcion: "Explora las funciones principales del cuerpo y cómo cada parte trabaja en conjunto.",
+    subniveles: [
+      { nombre: "Órganos", icono: "🫀", descripcion: "Reconoce las partes principales del sistema corporal." },
+      { nombre: "Sangre", icono: "🩸", descripcion: "Entiende cómo se mueve el flujo vital." },
+      { nombre: "Función", icono: "⚙️", descripcion: "Relaciona cada órgano con su trabajo específico." },
+    ],
+    misionFinal: {
+      titulo: "Pulso vital",
+      descripcion: "Usa la anatomía para restaurar el ritmo del cuerpo del planeta.",
+    },
+    microdato: "El corazón bombea la sangre en un ciclo continuo para llevar oxígeno y nutrientes a todo el cuerpo.",
   },
   {
     id: 9,
@@ -154,6 +258,19 @@ const niveles = [
     recompensa: 75,
     xp: 48,
     dato: "Colombia está en América del Sur.",
+    planeta: "ATLAS",
+    unidad: "Unidad 9: Mapas y continentes",
+    descripcion: "Ubica países, continentes y rutas para comprender mejor el mundo que habitamos.",
+    subniveles: [
+      { nombre: "Continentes", icono: "🌍", descripcion: "Relaciona cada región con su lugar en el mundo." },
+      { nombre: "Rutas", icono: "🧭", descripcion: "Entiende cómo se orientan los paisajes." },
+      { nombre: "Ubicación", icono: "📍", descripcion: "Identifica puntos clave del mapa." },
+    ],
+    misionFinal: {
+      titulo: "Brújula del mundo",
+      descripcion: "Usa ubicación, regiones y dirección para resolver el mapa final.",
+    },
+    microdato: "Colombia está ubicada en América del Sur y es uno de los países más biodiversos del planeta.",
   },
   {
     id: 10,
@@ -165,8 +282,302 @@ const niveles = [
     recompensa: 85,
     xp: 52,
     dato: "La secuencia avanza sumando 2 cada vez.",
+    planeta: "MATHION",
+    unidad: "Unidad 10: Maestría final",
+    descripcion: "Aplica todo lo aprendido para cerrar la ruta del universo y convertirte en maestro TKNOW.",
+    subniveles: [
+      { nombre: "Patrones", icono: "🔢", descripcion: "Detecta los cambios numéricos y su lógica." },
+      { nombre: "Secuencias", icono: "📈", descripcion: "Relaciona cada paso con la estructura total." },
+      { nombre: "Síntesis", icono: "🏆", descripcion: "Usa todo el aprendizaje previo para resolver la última prueba." },
+    ],
+    misionFinal: {
+      titulo: "Maestría final",
+      descripcion: "Vuelve a unir cada concepto para cerrar la misión final del universo TKNOW.",
+    },
+    microdato: "Las secuencias numéricas son patrones que permiten predecir el siguiente paso con lógica.",
   },
 ];
+
+const microDatos = {
+  NOVA: [
+    "La luz del Sol tarda alrededor de 8 minutos y 20 segundos en llegar a la Tierra.",
+    "Los planetas giran alrededor del Sol gracias a la gravedad y a su movimiento orbital.",
+    "Muchas estrellas son mucho más grandes que cualquier planeta del sistema solar.",
+  ],
+  GAIA: [
+    "Las plantas liberan oxígeno durante la fotosíntesis y ayudan a sostener la vida.",
+    "Los ecosistemas dependen del equilibrio entre agua, luz, aire y organismos vivos.",
+    "La vida en la Tierra depende de procesos naturales que se conectan entre sí.",
+  ],
+  MATHION: [
+    "Las secuencias numéricas ayudan a detectar patrones y predecir el siguiente paso.",
+    "La lógica es una herramienta para entender relaciones entre datos y soluciones.",
+    "Muchos problemas del mundo real se resuelven con patrones y reglas.",
+  ],
+  ATLAS: [
+    "Los océanos cubren cerca del 71% de la superficie terrestre.",
+    "Los mapas ayudan a ubicarnos en espacios grandes, incluso sin ver el lugar directamente.",
+    "La geografía explica cómo el relieve, el clima y los recursos influyen en las personas.",
+  ],
+};
+
+const rutasConocimiento = [
+  {
+    nombre: "Ciencia",
+    descripcion: "Química → Física → Astronomía",
+    destacados: [1, 4, 5],
+  },
+  {
+    nombre: "Matemáticas",
+    descripcion: "Patrones → Lógica → Secuencias",
+    destacados: [6, 10],
+  },
+  {
+    nombre: "Comunicación",
+    descripcion: "Participación → Explicación → Debate",
+    destacados: [2, 7],
+  },
+];
+
+const escenariosNivel = {
+  1: {
+    nombre: "La célula perdida",
+    descripcion: "El jugador rescata orgánulos y toma decisiones para restaurar la energía de la célula.",
+    actividades: [
+      {
+        tipo: "drag",
+        titulo: "Arrastra los orgánulos",
+        pregunta: "Lleva cada parte a su lugar para salvar la célula.",
+        opciones: ["Núcleo", "Mitocondria", "Cloroplasto", "Membrana"],
+        correcta: "Mitocondria",
+        explicacion: "Las mitocondrias generan energía para la célula y permiten que funcione bien.",
+      },
+      {
+        tipo: "multiple",
+        titulo: "Verdadero o falso",
+        pregunta: "Las mitocondrias producen energía para la célula.",
+        opciones: ["Verdadero", "Falso"],
+        correcta: "Verdadero",
+        explicacion: "Las mitocondrias convierten nutrientes en energía útil para vivir.",
+      },
+      {
+        tipo: "decision",
+        titulo: "Mejor decisión",
+        pregunta: "La célula necesita energía rápidamente. ¿Qué estructura debería utilizar?",
+        opciones: ["Núcleo", "Mitocondria", "Membrana", "Ribosoma"],
+        correcta: "Mitocondria",
+        explicacion: "La energía se obtiene principalmente en las mitocondrias.",
+      },
+      {
+        tipo: "jefe",
+        titulo: "Emergencia celular",
+        pregunta: "La célula pierde energía. ¿Qué haces primero para recuperar el equilibrio?",
+        opciones: ["Revisar la evidencia", "Adivinar", "Ignorar el problema", "Apagar la célula"],
+        correcta: "Revisar la evidencia",
+        explicacion: "La respuesta correcta es analizar primero, porque el pensamiento científico da soluciones reales.",
+      },
+    ],
+  },
+  2: {
+    nombre: "El misterio del museo",
+    descripcion: "Historia + pistas + decisiones que cambian el resultado.",
+    actividades: [
+      {
+        tipo: "orden",
+        titulo: "Ordena la línea histórica",
+        pregunta: "Ordena la secuencia correcta: Independencia → ? → ? → República.",
+        opciones: ["Constitución", "Conflicto", "Reconstrucción", "Asamblea"],
+        correcta: "Conflicto",
+        explicacion: "La historia avanza por conflictos, decisiones y nuevos sistemas políticos.",
+      },
+      {
+        tipo: "detective",
+        titulo: "Encuentra la pista falsa",
+        pregunta: "¿Qué documento está históricamente incorrecto?",
+        opciones: ["Simón Bolívar lideró procesos independentistas", "Colón llegó a América en 1492", "Napoleón gobernó Francia", "La República nació antes de la independencia"],
+        correcta: "La República nació antes de la independencia",
+        explicacion: "La República es un sistema posterior a la etapa independentista y su construcción histórica fue más compleja.",
+      },
+      {
+        tipo: "decision",
+        titulo: "Toma una decisión",
+        pregunta: "Eres un líder durante un conflicto histórico. ¿Qué harías?",
+        opciones: ["Escuchar a tu equipo y negociar", "Ignorar el clamor social", "Destruir la evidencia", "Cancelar la acción"],
+        correcta: "Escuchar a tu equipo y negociar",
+        explicacion: "La toma de decisiones históricas exige escuchar, analizar y actuar con criterio.",
+      },
+      {
+        tipo: "jefe",
+        titulo: "Reconstruye la línea del tiempo",
+        pregunta: "¿Cuál fue el mejor camino para resolver la crisis histórica?",
+        opciones: ["Reunir pruebas y elegir una estrategia", "Inventar una versión de los hechos", "Esperar sin decidir", "Eliminar a los protagonistas"],
+        correcta: "Reunir pruebas y elegir una estrategia",
+        explicacion: "El análisis de fuentes y la decisión con criterio son la base del pensamiento histórico.",
+      },
+    ],
+  },
+  4: {
+    nombre: "Laboratorio Nova",
+    descripcion: "Ciencia experimental, observación y análisis de datos.",
+    actividades: [
+      {
+        tipo: "experimento",
+        titulo: "Experimento científico",
+        pregunta: "¿Qué necesitas para comprobar si una planta necesita luz para crecer?",
+        opciones: ["Luz, agua y control", "Solo tierra", "Solo hielo", "Nada"],
+        correcta: "Luz, agua y control",
+        explicacion: "Una prueba científica requiere variables y comparación para saber qué factor hace la diferencia.",
+      },
+      {
+        tipo: "clasifica",
+        titulo: "¿Vivo o no vivo?",
+        pregunta: "Selecciona lo que debe incluirse en una lista de seres vivos.",
+        opciones: ["Árbol, perro, bacteria", "Piedra, agua, vidrio", "Luz, aire, metal", "Ninguna"],
+        correcta: "Árbol, perro, bacteria",
+        explicacion: "Los seres vivos cumplen funciones vitales y responden a su entorno.",
+      },
+      {
+        tipo: "decision",
+        titulo: "Riesgo en el laboratorio",
+        pregunta: "Encuentras una sustancia desconocida. ¿Qué haces?",
+        opciones: ["La analizas con protección", "La hueles", "La mezclas con otra", "La pruebas sin cuidado"],
+        correcta: "La analizas con protección",
+        explicacion: "La ciencia exige seguridad, observación y procedimientos adecuados.",
+      },
+      {
+        tipo: "jefe",
+        titulo: "Hipótesis final",
+        pregunta: "¿Qué te permite llegar a una conclusión fiable?",
+        opciones: ["Dados, suposiciones y azar", "Observación, pruebas y análisis", "Opiniones sin evidencia", "Solo intuición"],
+        correcta: "Observación, pruebas y análisis",
+        explicacion: "El método científico transforma una idea en conocimiento válido.",
+      },
+    ],
+  },
+  6: {
+    nombre: "Laboratorio de números",
+    descripcion: "Matemáticas con lógica, secuencias y decisiones aplicadas.",
+    actividades: [
+      {
+        tipo: "build",
+        titulo: "Construye la ecuación",
+        pregunta: "Arma la expresión correcta para resolver el problema.",
+        opciones: ["2 + 5 = 7", "2 × 5 = 7", "5 - 2 = 7", "7 + 2 = 5"],
+        correcta: "2 + 5 = 7",
+        explicacion: "La construcción de ecuaciones ayuda a comprender relaciones numéricas reales.",
+      },
+      {
+        tipo: "completa",
+        titulo: "Completa la operación",
+        pregunta: "5 × __ = 35",
+        opciones: ["5", "6", "7", "8"],
+        correcta: "7",
+        explicacion: "35 es 5 veces 7, así que la operación está equilibrada.",
+      },
+      {
+        tipo: "decision",
+        titulo: "Tienes $20.000",
+        pregunta: "Compras algo por $7.500. ¿Cuánto te queda?",
+        opciones: ["$12.500", "$7.000", "$13.500", "$10.000"],
+        correcta: "$12.500",
+        explicacion: "20.000 - 7.500 = 12.500. El cálculo real da la decisión correcta.",
+      },
+      {
+        tipo: "jefe",
+        titulo: "Desafío del patrón",
+        pregunta: "¿Qué sigue en la secuencia 2, 4, 8, 16, ?",
+        opciones: ["18", "20", "24", "32"],
+        correcta: "32",
+        explicacion: "Cada número se duplica, por eso el siguiente es 32.",
+      },
+    ],
+  },
+  7: {
+    nombre: "Expedición Atlas",
+    descripcion: "Geografía, rutas, mapas y decisiones de viaje.",
+    actividades: [
+      {
+        tipo: "mapa",
+        titulo: "Encuentra el lugar",
+        pregunta: "¿Dónde está Colombia en el mapa?",
+        opciones: ["América del Sur", "Europa", "Asia", "África"],
+        correcta: "América del Sur",
+        explicacion: "Colombia se ubica en el norte de América del Sur.",
+      },
+      {
+        tipo: "ruta",
+        titulo: "Sigue la ruta",
+        pregunta: "¿Qué camino sería el más estratégico para viajar desde Colombia hasta Perú?",
+        opciones: ["Ruta terrestre por América del Sur", "Ruta hacia el polo norte", "Ruta por el océano sin mapa", "Ninguna"],
+        correcta: "Ruta terrestre por América del Sur",
+        explicacion: "La geografía y la ruta más directa dan una respuesta útil y realista.",
+      },
+      {
+        tipo: "decision",
+        titulo: "Expedición urgente",
+        pregunta: "Necesitas llegar a otro continente rápido. ¿Qué elegirías?",
+        opciones: ["Avión", "Bicicleta", "Camino a pie", "Barco sin destino"],
+        correcta: "Avión",
+        explicacion: "La rapidez y la logística hacen del avión la mejor opción para largas distancias.",
+      },
+      {
+        tipo: "jefe",
+        titulo: "Ronda final del mapa",
+        pregunta: "¿Qué te ayuda a tomar la mejor decisión en una expedición?",
+        opciones: ["La ubicación, el clima y la distancia", "La suerte", "Solo el tiempo", "La primera idea"],
+        correcta: "La ubicación, el clima y la distancia",
+        explicacion: "La geografía combina señales del terreno y del entorno para tomar buenas decisiones.",
+      },
+    ],
+  },
+};
+
+const decisionesParticipacion = [
+  {
+    pregunta: "El profesor pregunta algo en clase y sabes la respuesta, pero tienes miedo de equivocarte. ¿Qué haces?",
+    opciones: ["Levanto la mano y respondo", "Pido que repitan la pregunta", "Escucho a otros y después participo", "No digo nada"],
+    correcta: "Pido que repitan la pregunta",
+    explicacion: "Pedir que repitan la pregunta también es una forma válida de participar y fortalecer la confianza.",
+  },
+  {
+    pregunta: "Tu equipo tiene que hacer una exposición mañana y nadie quiere hablar. ¿Cuál es la mejor decisión?",
+    opciones: ["Repartir las partes entre todos", "Hacerla tú solo", "Cancelar la exposición", "No hacer nada"],
+    correcta: "Repartir las partes entre todos",
+    explicacion: "La participación real se fortalece cuando el grupo comparte tareas y responsabilidad.",
+  },
+  {
+    pregunta: "Un compañero no entiende una explicación. ¿Qué harías?",
+    opciones: ["Explico de otra manera", "Me río", "Lo ignoro", "Espero a que termine la clase"],
+    correcta: "Explico de otra manera",
+    explicacion: "Ayudar a otros también demuestra dominio y mejora la comunidad de aprendizaje.",
+  },
+];
+
+const eventosMapa = [
+  { icono: "☄️", titulo: "Meteorito", texto: "¡Un meteorito ha dejado un bonus!", premio: 10, tipo: "xp" },
+  { icono: "🛸", titulo: "Señal desconocida", texto: "Detectamos una nave con una misión secreta.", premio: 20, tipo: "reto" },
+  { icono: "🌟", titulo: "Estrella fugaz", texto: "Acierta a tiempo y gana un bonus extra.", premio: 5, tipo: "monedas" },
+  { icono: "👾", titulo: "Mascota perdida", texto: "Encontramos a una criatura curiosa. Completa un mini reto.", premio: 15, tipo: "mascota" },
+];
+
+const portalesConexion = {
+  4: {
+    titulo: "Portal de conexión: Ciencia + Matemáticas",
+    descripcion: "Las matemáticas ayudan a entender cómo se miden los cambios físicos.",
+    pregunta: "Si un experimento duplica la cantidad de un compuesto cada minuto, ¿cuánto habrá al cabo de 2 minutos si empiezas con 3 unidades?",
+    opciones: ["3", "6", "9", "12"],
+    correcta: "12",
+    pista: "Se duplica dos veces: 3 → 6 → 12.",
+  },
+  6: {
+    titulo: "Portal de conexión: Lógica + Física",
+    descripcion: "La lógica te ayuda a interpretar cómo cambia el movimiento de un objeto.",
+    pregunta: "Si un cuerpo se mueve más rápido con cada paso, ¿qué tipo de cambio está ocurriendo?",
+    opciones: ["Constante", "Creciente", "Inverso", "Ninguno"],
+    correcta: "Creciente",
+    pista: "La velocidad aumenta, no se mantiene igual.",
+  },
+};
 
 const tienda = [
   { id: "vidas", nombre: "Pack de vidas", detalle: "Rellena tus 5 vidas", precio: 30, icono: "❤️" },
@@ -300,11 +711,116 @@ const desafiosArcade = [
   },
 ];
 
+const retosParticipacion = [
+  {
+    id: "pregunta",
+    icono: "❓",
+    titulo: "Haz una pregunta",
+    descripcion: "Pregunta algo que aún no entiendas del tema actual.",
+    categoria: "Clase",
+    xp: 16,
+  },
+  {
+    id: "opinion",
+    icono: "💡",
+    titulo: "Da tu opinión",
+    descripcion: "Expresa lo que piensas con una idea breve y clara.",
+    categoria: "Reunión",
+    xp: 18,
+  },
+  {
+    id: "ejemplo",
+    icono: "🔎",
+    titulo: "Pon un ejemplo",
+    descripcion: "Relaciona el tema con algo de tu vida o contexto real.",
+    categoria: "Clase",
+    xp: 20,
+  },
+  {
+    id: "explica",
+    icono: "🧠",
+    titulo: "Explica con tus palabras",
+    descripcion: "Resume la idea con tus propias palabras en una frase.",
+    categoria: "Grupo",
+    xp: 22,
+  },
+  {
+    id: "resumen",
+    icono: "📝",
+    titulo: "Haz un resumen",
+    descripcion: "Resume lo que se dijo en 1 o 2 frases claras.",
+    categoria: "Exposición",
+    xp: 24,
+  },
+  {
+    id: "ayuda",
+    icono: "🤝",
+    titulo: "Ayuda a otra persona",
+    descripcion: "Explica a un compañero algo que ya entendiste.",
+    categoria: "Equipo",
+    xp: 26,
+  },
+];
+
 const mezclar = (lista) =>
   [...lista]
     .map((valor) => ({ valor, orden: Math.random() }))
     .sort((a, b) => a.orden - b.orden)
     .map(({ valor }) => valor);
+
+const generarActividadesNivel = (nivelItem) => {
+  const preguntaBase = nivelItem?.pregunta || "¿Cuál es la mejor decisión para avanzar?";
+  const opcionesBase = nivelItem?.opciones || ["Opción A", "Opción B", "Opción C", "Opción D"];
+  const correctaBase = nivelItem?.correcta || opcionesBase[0];
+  const escenario = escenariosNivel[nivelItem?.id] ?? null;
+
+  if (escenario?.actividades?.length) {
+    return escenario.actividades.map((actividad, index) => ({
+      ...actividad,
+      tipo: actividad.tipo || (index === 0 ? "multiple" : "decision"),
+      titulo: actividad.titulo,
+      pregunta: actividad.pregunta,
+      opciones: actividad.opciones,
+      correcta: actividad.correcta,
+      explicacion: actividad.explicacion,
+    }));
+  }
+
+  return [
+    {
+      tipo: "multiple",
+      titulo: "Reto base",
+      pregunta: preguntaBase,
+      opciones: opcionesBase,
+      correcta: correctaBase,
+      explicacion: nivelItem?.dato || "La práctica con evidencia hace que el aprendizaje quede más claro.",
+    },
+    {
+      tipo: "decision",
+      titulo: "Mejor decisión",
+      pregunta: `En ${nivelItem?.titulo || "este nivel"}, ¿qué harías para resolver la situación con mejor criterio?`,
+      opciones: ["Analizar la evidencia", "Adivinar sin revisar", "Ignorar la pista", "Pedir ayuda y comprobar"],
+      correcta: "Analizar la evidencia",
+      explicacion: `La clave aquí es pensar primero y validar con la información disponible: ${nivelItem?.dato || "la práctica y la lógica"}.`,
+    },
+    {
+      tipo: "completa",
+      titulo: "Completa la idea",
+      pregunta: `La mejor forma de entender ${nivelItem?.titulo || "este tema"} es mediante`,
+      opciones: ["la observación y la práctica", "la suerte", "la memorización sin sentido", "el tiempo sin análisis"],
+      correcta: "la observación y la práctica",
+      explicacion: nivelItem?.dato || "Los conceptos se fortalecen cuando los aplicas con atención.",
+    },
+    {
+      tipo: "jefe",
+      titulo: "Jefe del nivel",
+      pregunta: `Caso final: ${nivelItem?.misionFinal?.titulo || "Resuelve la misión del nivel"}. ¿Cuál es la mejor respuesta final?`,
+      opciones: opcionesBase,
+      correcta: correctaBase,
+      explicacion: nivelItem?.misionFinal?.descripcion || nivelItem?.dato || "Tu decisión final demuestra que entendiste la idea principal.",
+    },
+  ];
+};
 
 function App() {
   const progresoGuardado = () => {
@@ -363,6 +879,14 @@ function App() {
   );
   const [firebaseEstado, setFirebaseEstado] = useState(getFirebaseStatus());
   const [desafioArcade, setDesafioArcade] = useState(desafiosArcade[0]);
+  const [participaciones, setParticipaciones] = useState(guardado.participaciones ?? 0);
+  const [participacionRacha, setParticipacionRacha] = useState(guardado.participacionRacha ?? 0);
+  const [participacionActual, setParticipacionActual] = useState(
+    guardado.participacionActual ?? retosParticipacion[0]
+  );
+  const [categoriaParticipacion, setCategoriaParticipacion] = useState(
+    guardado.categoriaParticipacion ?? "Clase"
+  );
   const [secuenciaOrden, setSecuenciaOrden] = useState([]);
   const [cartasMemoria, setCartasMemoria] = useState([]);
   const [memoriaElegidas, setMemoriaElegidas] = useState([]);
@@ -372,6 +896,27 @@ function App() {
     ...aparienciaInicial,
     ...(guardado.apariencia ?? {}),
   });
+  const [fxLayer, setFxLayer] = useState([]);
+  const [mascotLine, setMascotLine] = useState("Estoy listo para acompañarte en la próxima misión.");
+  const [nivelSeleccionado, setNivelSeleccionado] = useState(null);
+  const [pantallaCarga, setPantallaCarga] = useState(false);
+  const [progresoSubnivel, setProgresoSubnivel] = useState(guardado.progresoSubnivel ?? {});
+  const [subnivelActual, setSubnivelActual] = useState(guardado.subnivelActual ?? 0);
+  const [misionesCompletadas, setMisionesCompletadas] = useState(guardado.misionesCompletadas ?? []);
+  const [combo, setCombo] = useState(guardado.combo ?? 0);
+  const [eventoMapa, setEventoMapa] = useState(guardado.eventoMapa ?? eventosMapa[0]);
+  const [mostrarExplicacion, setMostrarExplicacion] = useState(false);
+  const [portalActual, setPortalActual] = useState(null);
+  const [misionesDiarias, setMisionesDiarias] = useState(
+    guardado.misionesDiarias ?? [
+      { id: "pregunta", titulo: "Haz 1 pregunta en clase", completado: false },
+      { id: "microdato", titulo: "Descubre 1 microdato", completado: false },
+      { id: "racha", titulo: "Mantén tu racha", completado: false },
+    ]
+  );
+  const [retosNivel, setRetosNivel] = useState([]);
+  const [indiceReto, setIndiceReto] = useState(0);
+  const [situacionParticipacion, setSituacionParticipacion] = useState(decisionesParticipacion[0]);
 
   const temaActivo = temasApariencia.find((tema) => tema.id === apariencia.tema) || temasApariencia[0];
   const estilosApariencia = {
@@ -391,6 +936,36 @@ function App() {
   const totalRespuestas = Object.values(rendimiento).reduce((total, datos) => total + datos.total, 0);
   const totalCorrectas = Object.values(rendimiento).reduce((total, datos) => total + datos.correctas, 0);
   const precision = totalRespuestas ? Math.round((totalCorrectas / totalRespuestas) * 100) : 0;
+
+  const dominioPorTema = useMemo(() => {
+    return Object.entries(rendimiento)
+      .map(([tema, datos]) => {
+        const porcentaje = datos.total ? Math.round((datos.correctas / datos.total) * 100) : 0;
+        let estado = "Necesita práctica";
+        if (porcentaje >= 80) estado = "Dominado";
+        else if (porcentaje >= 50) estado = "En progreso";
+
+        return { tema, porcentaje, estado };
+      })
+      .sort((a, b) => b.porcentaje - a.porcentaje);
+  }, [rendimiento]);
+
+  const historiaActual = useMemo(() => {
+    const historias = {
+      1: "El núcleo de Júpiter se apagó. Recupera su conocimiento respondiendo preguntas del sistema solar.",
+      2: "Gaia está cubierta de niebla. Solo los que entienden la naturaleza pueden devolver la luz a sus bosques.",
+      3: "Los cometas llevan fragmentos de memoria cósmica. Cada acierto reanima un rastro de estrellas.",
+      4: "El laboratorio de Nova está bloqueado. La ciencia necesita observación, prueba y precisión.",
+      5: "La energía de la estación se está apagando. Cada respuesta correcta activa un nuevo generador.",
+      6: "El corredor lógico de Chronos se rompió. El pensamiento ordenado vuelve a abrir el portal del tiempo.",
+      7: "Los océanos ocultos de TKNOW exigen atención. Recupera su flujo de conocimiento para volver a navegar.",
+      8: "El cuerpo del planeta está debilitado. La anatomía responde mejor cuando entiendes antes de adivinar.",
+      9: "La brújula de la Tierra está confundida. La geografía devuelve el rumbo al mapa galáctico.",
+      10: "El último patrón del universo se resiste. Resolver la secuencia desbloquea la maestría final.",
+    };
+
+    return historias[nivel.id] || `El núcleo del mundo ${nivel.titulo} está listo para ser restaurado.`;
+  }, [nivel.id, nivel.titulo]);
 
   const rango = useMemo(() => {
     if (xp >= 160) return "Maestro TKNOW";
@@ -449,6 +1024,101 @@ function App() {
       .join(" ");
   }, [radarStats]);
 
+  const nivelParticipacion = useMemo(() => {
+    const valor = Math.min(100, participaciones * 12 + participacionRacha * 8);
+    if (valor >= 80) return "Líder";
+    if (valor >= 60) return "Comunicador";
+    if (valor >= 40) return "Participante";
+    if (valor >= 20) return "Observador";
+    return "Iniciado";
+  }, [participacionRacha, participaciones]);
+
+  const nivelDetalle = useMemo(() => {
+    if (!nivelSeleccionado) return null;
+    const base = niveles.find((item) => item.id === nivelSeleccionado) || nivel;
+    const subniveles = base.subniveles ?? [];
+    const avance = Math.max(0, Math.min(subniveles.length, progresoSubnivel[base.id] ?? 0));
+    const micro = microDatos[base.planeta] ?? [base.microdato || "La práctica constante convierte cada desafío en aprendizaje."];
+    return {
+      ...base,
+      subniveles,
+      microdato: micro[0],
+      porcentaje: Math.round((avance / Math.max(1, subniveles.length)) * 100),
+      avance,
+      portal: portalesConexion[base.id] ?? null,
+    };
+  }, [nivel, nivelSeleccionado, progresoSubnivel]);
+
+  const iniciarCargaNivel = (id) => {
+    const base = niveles.find((item) => item.id === id) || nivel;
+    setNivelSeleccionado(id);
+    setPantallaCarga(true);
+    setMascotLine("Preparando la próxima misión...");
+    setResultado(`Preparando misión ${base.titulo}...`);
+  };
+
+  const finalizarCargaNivel = useCallback(() => {
+    const base = niveles.find((item) => item.id === nivelSeleccionado) || nivel;
+    setRetosNivel(generarActividadesNivel(base));
+    setIndiceReto(0);
+    setPantallaCarga(false);
+    setPantalla("nivel");
+    setResultado("");
+    setRespuestaElegida("");
+  }, [nivel, nivelSeleccionado]);
+
+  useEffect(() => {
+    if (!pantallaCarga) return undefined;
+
+    let timer = setTimeout(() => {
+      finalizarCargaNivel();
+    }, 2600);
+
+    return () => clearTimeout(timer);
+  }, [pantallaCarga, finalizarCargaNivel]);
+
+  const generarParticipacion = useCallback(() => {
+    const indice = (participaciones + participacionRacha + completados + Date.now()) % retosParticipacion.length;
+    const base = retosParticipacion[indice];
+    const reto = {
+      ...base,
+      categoria: categoriaParticipacion,
+      id: `${base.id}-${Date.now()}`,
+    };
+    const escenarioParticipacion = decisionesParticipacion[(participaciones + participacionRacha + completados) % decisionesParticipacion.length];
+    setSituacionParticipacion(escenarioParticipacion);
+    setParticipacionActual(reto);
+    setResultado(`Misión de participación: ${reto.titulo} en ${reto.categoria}.`);
+  }, [categoriaParticipacion, completados, participacionRacha, participaciones]);
+
+  const activarPortal = (nivelId) => {
+    const portal = portalesConexion[nivelId];
+    if (!portal) return;
+    setPortalActual({ ...portal, id: nivelId });
+    setPantalla("portal");
+    setResultado(`Portal activo: ${portal.titulo}`);
+  };
+
+  const registrarParticipacion = () => {
+    const reto = participacionActual || retosParticipacion[0];
+    setParticipaciones((actual) => actual + 1);
+    setParticipacionRacha((actual) => actual + 1);
+    setXp((actual) => Math.min(200, actual + reto.xp));
+    setMonedas((actual) => actual + 12);
+    setMascota((actual) => ({
+      ...actual,
+      energia: Math.min(100, actual.energia + 4),
+      felicidad: Math.min(100, actual.felicidad + 8),
+    }));
+    setNotificaciones((actual) => [
+      `Te atreviste a participar: ${reto.titulo}.`,
+      ...actual,
+    ]);
+    setResultado(`${reto.icono} ¡Participación registrada! +${reto.xp} XP y +12 monedas.`);
+    triggerFeedback("xp", `+${reto.xp} XP ✨`, { mascotText: "¡Ese fue un paso valiente!" });
+    generarParticipacion();
+  };
+
   useEffect(() => {
     const persistible = {
       vidas,
@@ -474,6 +1144,16 @@ function App() {
       mejorRacha,
       chatIA,
       apariencia,
+      participaciones,
+      participacionRacha,
+      participacionActual,
+      categoriaParticipacion,
+      progresoSubnivel,
+      subnivelActual,
+      misionesCompletadas,
+      combo,
+      eventoMapa,
+      misionesDiarias,
     };
 
     localStorage.setItem(STORAGE_KEY, JSON.stringify(persistible));
@@ -490,29 +1170,39 @@ function App() {
         setFirebaseEstado("Firebase configurado, pero no se pudo sincronizar");
       });
   }, [
+    apariencia,
+    categoriaParticipacion,
     chatIA,
+    combo,
     entradasJuego,
     escudos,
+    eventoMapa,
     jugador,
     mascota,
     mejorRacha,
     monedas,
+    misionesCompletadas,
+    misionesDiarias,
     nivelActual,
     nivelesCompletados,
     notificaciones,
+    participacionActual,
+    participacionRacha,
+    participaciones,
     perfilId,
     pistas,
+    progresoSubnivel,
     racha,
     rendimiento,
-    sesionesTotales,
     retoIA,
+    sesionesTotales,
     sonidoActivo,
+    subnivelActual,
     tipoPerfil,
     torneoPuntajes,
     torneoRonda,
     vidas,
     xp,
-    apariencia,
   ]);
 
   useEffect(() => {
@@ -567,6 +1257,132 @@ function App() {
     oscillator.start();
     oscillator.stop(audioContext.currentTime + 0.68);
   }, [sonidoActivo]);
+
+  const triggerFeedback = useCallback((kind, text, options = {}) => {
+    const id = `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    const duration = options.duration ?? 1400;
+
+    setFxLayer((actual) => [...actual, { id, kind, text }]);
+
+    window.setTimeout(() => {
+      setFxLayer((actual) => actual.filter((entry) => entry.id !== id));
+    }, duration);
+
+    if (kind === "success" || kind === "xp") {
+      sonidoImpacto();
+    }
+
+    if (options.mascotText) {
+      setMascotLine(options.mascotText);
+    }
+  }, [sonidoImpacto]);
+
+  const reclamarEventoMapa = useCallback(() => {
+    const evento = eventosMapa[(Math.floor(Date.now() / 1000) + completados) % eventosMapa.length];
+    setEventoMapa(evento);
+    setMonedas((actual) => actual + evento.premio);
+    setXp((actual) => Math.min(200, actual + (evento.tipo === "xp" ? 10 : 8)));
+    setMascotLine(`${evento.icono} ${evento.texto}`);
+    setResultado(`${evento.icono} ${evento.texto} +${evento.premio} monedas y bonus extra.`);
+    triggerFeedback("success", `${evento.icono} evento`, { mascotText: evento.texto });
+  }, [completados, triggerFeedback]);
+
+  const ambientNodesRef = useRef([]);
+  const ambientTimerRef = useRef(null);
+
+  const detenerAmbiente = useCallback(() => {
+    if (ambientTimerRef.current) {
+      clearInterval(ambientTimerRef.current);
+      ambientTimerRef.current = null;
+    }
+
+    ambientNodesRef.current.forEach(({ oscillator, gain }) => {
+      try {
+        gain.gain.cancelScheduledValues(0);
+        gain.gain.setValueAtTime(0.0001, 0);
+        oscillator.stop(0);
+      } catch {
+        // No-op: el contexto ya puede estar cerrado.
+      }
+      try {
+        oscillator.disconnect();
+        gain.disconnect();
+      } catch {
+        // No-op: la conexión ya fue cerrada.
+      }
+    });
+
+    ambientNodesRef.current = [];
+  }, []);
+
+  const iniciarAmbiente = useCallback(() => {
+    if (!sonidoActivo || ambientNodesRef.current.length > 0) return;
+
+    const AudioApi = window.AudioContext || window.webkitAudioContext;
+    if (!AudioApi) return;
+
+    const audioContext = new AudioApi();
+    const masterGain = audioContext.createGain();
+    masterGain.gain.value = 0.09;
+    masterGain.connect(audioContext.destination);
+
+    const bases = [146.83, 196, 220, 293.66, 349.23];
+    const nodes = bases.map((base, index) => {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const volume = 0.004 + index * 0.0032;
+
+      oscillator.type = index % 2 === 0 ? "triangle" : "sine";
+      oscillator.frequency.value = base;
+      gain.gain.value = volume;
+
+      oscillator.connect(gain);
+      gain.connect(masterGain);
+      oscillator.start();
+
+      return { oscillator, gain, base, volume };
+    });
+
+    const pulseOsc = audioContext.createOscillator();
+    const pulseGain = audioContext.createGain();
+    pulseOsc.type = "sawtooth";
+    pulseOsc.frequency.value = 2.8;
+    pulseGain.gain.value = 0.008;
+    pulseOsc.connect(pulseGain);
+    pulseGain.connect(masterGain);
+    pulseOsc.start();
+
+    ambientNodesRef.current = [...nodes, { oscillator: pulseOsc, gain: pulseGain, base: 2.8, volume: 0.008 }];
+
+    ambientTimerRef.current = setInterval(() => {
+      const now = Date.now() * 0.001;
+      nodes.forEach(({ oscillator, gain, base, volume }, index) => {
+        const drift = 1 + Math.sin(now * (0.45 + index * 0.12) + index * 1.3) * 0.16;
+        const pulse = volume * (0.82 + (Math.sin(now * 1.6 + index) + 1) * 0.8);
+        oscillator.frequency.setTargetAtTime(base * drift, audioContext.currentTime, 1.3);
+        gain.gain.setTargetAtTime(pulse, audioContext.currentTime, 1.0);
+      });
+
+      const pulseRate = 2.8 + Math.sin(now * 0.9) * 1.1;
+      pulseOsc.frequency.setTargetAtTime(pulseRate, audioContext.currentTime, 1.0);
+      pulseGain.gain.setTargetAtTime(0.010 + (Math.sin(now * 1.2) + 1) * 0.017, audioContext.currentTime, 1.1);
+    }, 700);
+  }, [sonidoActivo]);
+
+  useEffect(() => {
+    if (pantalla === "inicio" || pantalla === "intro") {
+      detenerAmbiente();
+      return undefined;
+    }
+
+    if (!sonidoActivo) {
+      detenerAmbiente();
+      return undefined;
+    }
+
+    iniciarAmbiente();
+    return () => detenerAmbiente();
+  }, [pantalla, sonidoActivo, iniciarAmbiente, detenerAmbiente]);
 
   useEffect(() => {
     if (pantalla !== "intro") return undefined;
@@ -732,16 +1548,28 @@ function App() {
       return;
     }
 
+    const detalle = niveles.find((item) => item.id === id) || nivel;
     setNivelActual(id);
+    setNivelSeleccionado(id);
     setResultado("");
     setRespuestaElegida("");
-    setPantalla("nivel");
+    setMascotLine(`Estoy listo para acompañarte en ${detalle.titulo}.`);
+    setPantalla("nivel-detalle");
   };
 
   const responder = (opcion) => {
     if (respuestaElegida) return;
 
     sonido();
+    const retoActivo = retosNivel[indiceReto] || {
+      tipo: "multiple",
+      titulo: nivel.titulo,
+      pregunta: nivel.pregunta,
+      opciones: nivel.opciones,
+      correcta: nivel.correcta,
+      explicacion: nivel.dato,
+    };
+
     const registrarTema = (acierto) => {
       setRendimiento((actual) => {
         const tema = nivel.titulo;
@@ -756,36 +1584,66 @@ function App() {
       });
     };
 
-    if (opcion === nivel.correcta) {
+    const acierto = opcion === retoActivo.correcta;
+
+    if (acierto) {
       const yaCompletado = nivelesCompletados.includes(nivel.id);
+      const nuevoCombo = combo + 1;
+      const bonusCombo = nuevoCombo >= 3 ? Math.min(20, nuevoCombo * 4) : 0;
+      const gananciaXp = yaCompletado ? 5 : nivel.xp + (nuevoCombo >= 3 ? 5 : 0);
 
       setRespuestaElegida(opcion);
-      setResultado(`Correcto: ${nivel.dato}`);
-      setMonedas((actual) => actual + (yaCompletado ? 5 : nivel.recompensa));
-      setXp((actual) => Math.min(200, actual + (yaCompletado ? 5 : nivel.xp)));
+      setCombo(nuevoCombo);
+      setResultado(
+        nuevoCombo >= 3
+          ? `Correcto: ${retoActivo.explicacion} • ¡COMBO x${nuevoCombo}! +${bonusCombo} monedas.`
+          : `Correcto: ${retoActivo.explicacion}`
+      );
+      setMonedas((actual) => actual + (yaCompletado ? 5 : nivel.recompensa) + bonusCombo);
+      setXp((actual) => Math.min(200, actual + gananciaXp));
       setRacha((actual) => actual + 1);
       setMascota((actual) => ({
         ...actual,
         energia: Math.min(100, actual.energia + 6),
         felicidad: Math.min(100, actual.felicidad + 5),
       }));
+      triggerFeedback("xp", `+${gananciaXp} XP ✨`, { mascotText: nuevoCombo >= 3 ? `¡Combo x${nuevoCombo}!` : "¡Eso estuvo brutal!" });
       registrarTema(true);
+
+      if (retosNivel.length > 1 && indiceReto < retosNivel.length - 1) {
+        setTimeout(() => {
+          setIndiceReto((actual) => actual + 1);
+          setRespuestaElegida("");
+          setResultado("");
+        }, 900);
+        return;
+      }
+
       setNivelesCompletados((actual) =>
         actual.includes(nivel.id) ? actual : [...actual, nivel.id]
+      );
+      setMisionesDiarias((actual) =>
+        actual.map((mision) =>
+          mision.id === "racha" && nuevoCombo >= 3 ? { ...mision, completado: true } : mision
+        )
       );
       return;
     }
 
     if (escudos > 0) {
       setEscudos((actual) => actual - 1);
+      setCombo(0);
       setRespuestaElegida(opcion);
       setResultado("Tu escudo bloqueó el error. Revisa la pista y vuelve a intentarlo.");
+      triggerFeedback("warning", "Pista: mira otra vez 👀", { mascotText: "No pasa nada, revisemos juntos." });
       return;
     }
 
+    setCombo(0);
     setRespuestaElegida(opcion);
-    setResultado(`Casi. La respuesta correcta era ${nivel.correcta}.`);
+    setResultado(`Casi. La respuesta correcta era ${retoActivo.correcta}.`);
     setRacha(0);
+    triggerFeedback("warning", "Sigue intentándolo 💪", { mascotText: "¡Quédate tranquilo! La próxima va." });
     registrarTema(false);
     if (!esAdmin) setVidas((actual) => Math.max(0, actual - 1));
   };
@@ -800,6 +1658,7 @@ function App() {
 
     if (!esAdmin && monedas < objeto.precio) {
       setResultado("Necesitas más monedas para comprar eso");
+      triggerFeedback("warning", "Faltan monedas 💸", { mascotText: "Tú puedes. Solo falta un poco más." });
       return;
     }
 
@@ -811,6 +1670,7 @@ function App() {
     if (objeto.id === "bonus") setXp((actual) => Math.min(200, actual + 20));
 
     setResultado(`${objeto.icono} ${objeto.nombre} comprado`);
+    triggerFeedback("success", `${objeto.icono} ${objeto.nombre}`, { mascotText: "¡Compra lista! Eso te ayuda a seguir." });
   };
 
   const usarPista = () => {
@@ -875,6 +1735,29 @@ function App() {
     }
 
     abrirNivel(siguiente);
+  };
+
+  const comenzarNivelSeleccionado = () => {
+    if (!nivelSeleccionado) return;
+    iniciarCargaNivel(nivelSeleccionado);
+  };
+
+  const avanzarSubnivel = (idNivel) => {
+    setProgresoSubnivel((actual) => {
+      const siguiente = (actual[idNivel] ?? 0) + 1;
+      return {
+        ...actual,
+        [idNivel]: Math.min(siguiente, (niveles.find((item) => item.id === idNivel)?.subniveles?.length ?? 1)),
+      };
+    });
+
+    setMisionesCompletadas((actual) =>
+      actual.includes(idNivel) ? actual : [...actual, idNivel]
+    );
+
+    setSubnivelActual((actual) => actual + 1);
+    setMascotLine("¡Sigue así! Ya casi terminas la misión.");
+    setResultado("Subnivel completado. La ruta del aprendizaje sigue avanzando.");
   };
 
   const generarRetoIA = () => {
@@ -1142,6 +2025,19 @@ function App() {
 
   return (
     <div className="app" style={estilosApariencia}>
+      <div className="fx-layer" aria-live="polite">
+        {fxLayer.map(({ id, kind, text }) => (
+          <div key={id} className={`floating-toast ${kind}`}>
+            {text}
+          </div>
+        ))}
+      </div>
+
+      <div className="mascot-bubble" aria-live="polite">
+        <span className="mascot-emoji">🐾</span>
+        <span>{mascotLine}</span>
+      </div>
+
       <div className="stars"></div>
       <div className="star-field star-field-two"></div>
       <div className="nebula"></div>
@@ -1305,6 +2201,86 @@ function App() {
             <span>{misiones.filter((mision) => mision.activo).length}/{misiones.length} logros</span>
           </div>
 
+          <div className="story-banner">
+            <span className="story-badge">Núcleo del conocimiento</span>
+            <strong>{nivel.titulo}: misión activa</strong>
+            <p>{historiaActual}</p>
+          </div>
+
+          <div className="event-map-card">
+            <div className="section-header">
+              <strong>Evento del mapa</strong>
+              <span>{eventoMapa.icono} {eventoMapa.titulo}</span>
+            </div>
+            <p>{eventoMapa.texto}</p>
+            <div className="event-card-actions">
+              <button className="tool-btn" onClick={reclamarEventoMapa}>Reclamar bonus</button>
+            </div>
+          </div>
+
+          <div className="daily-missions-card">
+            <div className="section-header">
+              <strong>Misiones diarias</strong>
+              <span>{misionesDiarias.filter((mision) => mision.completado).length}/{misionesDiarias.length}</span>
+            </div>
+            <div className="daily-list">
+              {misionesDiarias.map((mision) => (
+                <div key={mision.id} className={`daily-mission ${mision.completado ? "done" : ""}`}>
+                  <span>{mision.completado ? "✅" : "◻️"}</span>
+                  <strong>{mision.titulo}</strong>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="routes-card">
+            <div className="section-header">
+              <strong>Rutas de conocimiento</strong>
+              <span>Conexiones</span>
+            </div>
+            <div className="route-list">
+              {rutasConocimiento.map((ruta) => (
+                <div key={ruta.nombre} className="route-item">
+                  <strong>{ruta.nombre}</strong>
+                  <small>{ruta.descripcion}</small>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="dominio-card">
+            <div className="section-header">
+              <strong>Dominio</strong>
+              <span>{dominioPorTema.length ? "Tu progreso" : "Sin datos aún"}</span>
+            </div>
+            <div className="dominio-list">
+              {dominioPorTema.length === 0 ? (
+                <span className="empty-state">Completa una misión para ver tu dominio por tema.</span>
+              ) : (
+                dominioPorTema.slice(0, 3).map(({ tema, porcentaje, estado }) => (
+                  <div key={tema} className="dominio-row">
+                    <div>
+                      <strong>{tema}</strong>
+                      <small>{estado}</small>
+                    </div>
+                    <span>{porcentaje}%</span>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+
+          <div className="participation-quick">
+            <div>
+              <strong>Participación activa</strong>
+              <span>{nivelParticipacion} · {participaciones} participaciones</span>
+            </div>
+            <button className="tool-btn" onClick={() => {
+              generarParticipacion();
+              setPantalla("participar");
+            }}>Participar</button>
+          </div>
+
           <div className="ai-coach">
             <div>
               <strong>IA TKNOW recomienda {recomendacionIA.tema}</strong>
@@ -1378,6 +2354,13 @@ function App() {
               🎡
               <span>Juegos</span>
             </button>
+            <button className="mini-button" onClick={() => {
+              generarParticipacion();
+              setPantalla("participar");
+            }}>
+              🗣️
+              <span>Participar</span>
+            </button>
             <button className="mini-button" onClick={() => cambiarPantalla("chat")}>
               💬
               <span>Chat</span>
@@ -1414,6 +2397,85 @@ function App() {
         </div>
       )}
 
+      {pantalla === "nivel-detalle" && nivelDetalle && (
+        <div className="screen nivel-screen">
+          <div className="screen-header">
+            <button className="icon-btn" onClick={() => cambiarPantalla("menu")}>
+              ←
+            </button>
+            <h1>Nivel {nivelDetalle.id}</h1>
+          </div>
+
+          <div className="level-details-card">
+            <div className="story-badge">{nivelDetalle.planeta || "NOVA"}</div>
+            <h2>{nivelDetalle.icono} {nivelDetalle.titulo}</h2>
+            <p>{nivelDetalle.descripcion}</p>
+            <div className="detail-meta">
+              <span>{nivelDetalle.subniveles.length} subniveles</span>
+              <span>1 misión final</span>
+              <span>+{nivelDetalle.xp ?? 20} XP</span>
+            </div>
+            <div className="detail-progress">
+              <span>Progreso</span>
+              <strong>{nivelDetalle.porcentaje ?? 0}%</strong>
+            </div>
+            <div className="stars-row">⭐ ⭐ ⭐</div>
+          </div>
+
+          <div className="sublevel-list">
+            {nivelDetalle.subniveles.map((subnivel, index) => {
+              const completado = index < (nivelDetalle.avance ?? 0);
+              return (
+                <button
+                  key={`${subnivel.nombre}-${index}`}
+                  className={`sublevel-item ${completado ? "done" : ""}`}
+                  type="button"
+                  onClick={() => avanzarSubnivel(nivelDetalle.id)}
+                >
+                  <span>{subnivel.icono}</span>
+                  <div>
+                    <strong>{subnivel.nombre}</strong>
+                    <small>{subnivel.descripcion}</small>
+                  </div>
+                  <em>{completado ? "✓" : `${index + 1}`}</em>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mission-card">
+            <strong>{nivelDetalle.misionFinal?.titulo || "Misión final"}</strong>
+            <p>{nivelDetalle.misionFinal?.descripcion || "Completa la misión para cerrar la ruta."}</p>
+          </div>
+
+          {nivelDetalle.portal && (
+            <button className="secondary-btn" onClick={() => activarPortal(nivelDetalle.id)}>
+              Abrir portal de conexión
+            </button>
+          )}
+          <button className="comprar-btn" onClick={comenzarNivelSeleccionado}>COMENZAR MISIÓN</button>
+          <button className="volver-btn" onClick={() => cambiarPantalla("menu")}>Volver al mapa</button>
+        </div>
+      )}
+
+      {pantallaCarga && (
+        <div className="screen loading-screen">
+          <div className="loading-scene">
+            <div className="loading-planet">🪐</div>
+            <div className="loading-orbit" aria-hidden="true"></div>
+            <div className="loading-mascot">🐾</div>
+            <div className="loading-bar">
+              <span style={{ width: "78%" }}></span>
+            </div>
+            <div className="loading-step">PREPARANDO MISIÓN...</div>
+            <div className="microfact-box">
+              <strong>💡 ¿SABÍAS QUE...?</strong>
+              <p>{nivelDetalle?.microdato || "Los pequeños descubrimientos hacen grandes aprendizajes."}</p>
+            </div>
+          </div>
+        </div>
+      )}
+
       {pantalla === "nivel" && (
         <div className="screen nivel-screen">
           <div className="screen-header">
@@ -1432,13 +2494,31 @@ function App() {
           </div>
 
           <div className="pregunta-box">
-            <span>{nivel.titulo}</span>
-            <h2>{nivel.pregunta}</h2>
+            <span>{nivel.titulo} · {retosNivel[indiceReto]?.titulo || "Reto"}</span>
+            <h2>{retosNivel[indiceReto]?.pregunta || nivel.pregunta}</h2>
+          </div>
+
+          <div className="explanation-block">
+            <button className="secondary-btn" onClick={() => setMostrarExplicacion((actual) => !actual)}>
+              {mostrarExplicacion ? "Ocultar explicación" : "¿Por qué?"}
+            </button>
+            {mostrarExplicacion && (
+              <div className="explanation-panel">
+                <strong>Explicación rápida</strong>
+                <p>{retosNivel[indiceReto]?.explicacion || nivel.dato}</p>
+              </div>
+            )}
+          </div>
+
+          <div className="travel-card">
+            <span>Viaje entre niveles</span>
+            <strong>{nivel.titulo} → siguiente punto de control</strong>
+            <p>{historiaActual}</p>
           </div>
 
           <div className="respuestas" aria-label="Opciones de respuesta">
-            {nivel.opciones.map((opcion) => {
-              const esCorrecta = opcion === nivel.correcta;
+            {(retosNivel[indiceReto]?.opciones || nivel.opciones).map((opcion) => {
+              const esCorrecta = opcion === (retosNivel[indiceReto]?.correcta || nivel.correcta);
               const seleccionada = respuestaElegida === opcion;
               const claseEstado = respuestaElegida && esCorrecta ? "correcta" : seleccionada ? "incorrecta" : "";
 
@@ -1478,6 +2558,118 @@ function App() {
               Volver al mapa
             </button>
           </div>
+        </div>
+      )}
+
+      {pantalla === "portal" && portalActual && (
+        <div className="screen nivel-screen">
+          <div className="screen-header">
+            <button className="icon-btn" onClick={() => cambiarPantalla("menu")}>←</button>
+            <h1>Portal TKNOW</h1>
+          </div>
+
+          <div className="portal-card">
+            <span className="story-badge">Conexión</span>
+            <h2>{portalActual.titulo}</h2>
+            <p>{portalActual.descripcion}</p>
+            <div className="portal-question">
+              <strong>{portalActual.pregunta}</strong>
+            </div>
+          </div>
+
+          <div className="respuestas" aria-label="Respuesta del portal">
+            {portalActual.opciones.map((opcion) => (
+              <button
+                key={opcion}
+                className={`respuesta-btn ${respuestaElegida === opcion ? "incorrecta" : ""}`}
+                onClick={() => {
+                  const acierto = opcion === portalActual.correcta;
+                  setRespuestaElegida(opcion);
+                  if (acierto) {
+                    setMonedas((actual) => actual + 25);
+                    setXp((actual) => Math.min(200, actual + 18));
+                    setMascotLine("¡Portal superado! La conexión entre temas quedó reforzada.");
+                    setResultado(`✅ Correcto: ${portalActual.pista}`);
+                    triggerFeedback("success", "Portal desbloqueado ✨", { mascotText: "¡Vas muy bien!" });
+                    setPortalActual(null);
+                    setPantalla("menu");
+                    return;
+                  }
+                  setResultado(`No era esa. Pista: ${portalActual.pista}`);
+                  triggerFeedback("warning", "Pista del portal", { mascotText: "Revisa la idea principal." });
+                }}
+              >
+                {opcion}
+              </button>
+            ))}
+          </div>
+
+          {resultado && <p className="resultado">{resultado}</p>}
+        </div>
+      )}
+
+      {pantalla === "participar" && (
+        <div className="screen nivel-screen">
+          <div className="screen-header">
+            <button className="icon-btn" onClick={() => cambiarPantalla("menu")}>←</button>
+            <h1>Participar</h1>
+          </div>
+
+          <div className="participation-hero">
+            <span className="story-badge">MODO PARTICIPAR</span>
+            <h2>{participacionActual.icono} {participacionActual.titulo}</h2>
+            <p>{participacionActual.descripcion}</p>
+            <div className="participation-meta">
+              <span>{participacionActual.categoria}</span>
+              <span>+{participacionActual.xp} XP</span>
+            </div>
+          </div>
+
+          <div className="participation-categories">
+            {['Clase', 'Exposición', 'Reunión', 'Grupo', 'Equipo', 'Evento'].map((categoria) => (
+              <button
+                key={categoria}
+                className={`category-pill ${categoria === categoriaParticipacion ? 'active' : ''}`}
+                onClick={() => setCategoriaParticipacion(categoria)}
+              >
+                {categoria}
+              </button>
+            ))}
+          </div>
+
+          <div className="decision-scenario">
+            <span className="story-badge">¿Qué harías tú?</span>
+            <h3>{situacionParticipacion.pregunta}</h3>
+            <div className="respuestas">
+              {situacionParticipacion.opciones.map((opcion) => (
+                <button
+                  key={opcion}
+                  className="respuesta-btn"
+                  onClick={() => {
+                    const acierto = opcion === situacionParticipacion.correcta;
+                    setResultado(acierto ? `Buena decisión: ${situacionParticipacion.explicacion}` : `Piénsalo así: ${situacionParticipacion.explicacion}`);
+                    triggerFeedback(acierto ? "success" : "warning", acierto ? "Participación inteligente" : "Idea para crecer", { mascotText: acierto ? "Eso demuestra confianza" : "Cada elección enseña algo" });
+                  }}
+                >
+                  {opcion}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="participation-actions">
+            <button className="comprar-btn" onClick={registrarParticipacion}>✅ Lo hice</button>
+            <button className="secondary-btn" onClick={generarParticipacion}>🔁 Otra misión</button>
+            <button className="volver-btn" onClick={() => cambiarPantalla("menu")}>Volver</button>
+          </div>
+
+          <div className="stats-table">
+            <div><span>Participaciones</span><strong>{participaciones}</strong></div>
+            <div><span>Racha</span><strong>{participacionRacha}</strong></div>
+            <div><span>Confianza</span><strong>{nivelParticipacion}</strong></div>
+          </div>
+
+          {resultado && <p className="resultado">{resultado}</p>}
         </div>
       )}
 
