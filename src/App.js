@@ -823,6 +823,8 @@ const generarActividadesNivel = (nivelItem) => {
 };
 
 function App() {
+  void rutasConocimiento;
+
   const progresoGuardado = () => {
     try {
       const guardado = localStorage.getItem(STORAGE_KEY);
@@ -1023,6 +1025,9 @@ function App() {
       })
       .join(" ");
   }, [radarStats]);
+
+  void dominioPorTema;
+  void recomendacionIA;
 
   const nivelParticipacion = useMemo(() => {
     const valor = Math.min(100, participaciones * 12 + participacionRacha * 8);
@@ -2023,6 +2028,9 @@ function App() {
     setResultado("Tiko está más feliz y te acompañará en los retos.");
   };
 
+  void reclamarEventoMapa;
+  void abrirArcade;
+
   return (
     <div className="app" style={estilosApariencia}>
       <div className="fx-layer" aria-live="polite">
@@ -2042,14 +2050,16 @@ function App() {
       <div className="star-field star-field-two"></div>
       <div className="nebula"></div>
       {pantalla === "inicio" && (
-        <div className="screen login-screen">
-          <div className="demo-pill">Demo educativa · TKNOW</div>
+        <div className="screen login-screen tknow-login">
+          <div className="login-brand-line"><span>+</span>TKNOW<span>+</span></div>
+          <div className="demo-pill">Explora · Aprende · Evoluciona</div>
 
           <div className="brand-orbit login-orbit" aria-hidden="true">
-            <span>🧠</span>
+            <span>◡</span>
+            <small>•ᴗ•</small>
           </div>
-          <h1 className="titulo">TKNOW</h1>
-          <p className="subtitulo">Una aventura de aprendizaje con retos, progreso, IA y perfiles guardados.</p>
+          <h1 className="titulo">TKNOW<span>+</span></h1>
+          <p className="subtitulo">Tu aventura de aprendizaje gamificada con IA y perfiles personalizados te espera.</p>
 
           <div className="login-stats">
             <span>{niveles.length} niveles</span>
@@ -2147,253 +2157,59 @@ function App() {
       )}
 
       {pantalla === "menu" && (
-        <div className="screen menu-screen">
-          <div className="dashboard-nav">
-            <strong className="dashboard-logo">TKNOW!</strong>
-            <button className="dashboard-tab active">Casa</button>
-            <button className="dashboard-tab" onClick={generarRetoIA}>Descubrir</button>
-            <button className="dashboard-tab" onClick={() => cambiarPantalla("estadisticas")}>Informes</button>
-            <button className="dashboard-create" onClick={generarRetoIA}>Crear</button>
-          </div>
-
-          <div className="topbar" aria-label="Recursos del jugador">
-            <button className="info-box" onClick={() => cambiarPantalla("tienda")}>
-              💰 {monedasVista}
-            </button>
-            <button className="info-box" onClick={recargarVidas}>
-              ❤️ {vidasVista}
-            </button>
-            <button className="info-box" onClick={() => cambiarPantalla("tienda")}>
-              💡 {pistas}
-            </button>
-          </div>
-
-          <div className="perfil">
-            <div className="profile-badge">🚀</div>
-            <div>
-              <p className="eyebrow">Bienvenido</p>
-              <h2>{jugador}</h2>
-              <p>{rango} {esAdmin ? "· Admin infinito" : ""}</p>
+        <div className="screen menu-screen tknow-home">
+          <aside className="tknow-sidebar">
+            <div className="tknow-mark"><span>+</span>TKNOW</div>
+            <div className="student-mini">
+              <div className="student-avatar">🚀</div>
+              <strong>{jugador}</strong>
+              <span>{rango}</span>
+              <div className="student-progress"><i style={{ width: `${Math.min(100, (xp / 200) * 100)}%` }} /></div>
+              <small>Nivel {Math.max(1, Math.floor(xp / 40) + 1)}</small>
             </div>
-          </div>
+            <nav className="tknow-nav" aria-label="Navegación principal">
+              <button className="is-active"><span>⌂</span> Inicio</button>
+              <button onClick={() => cambiarPantalla("mapa")}><span>▣</span> Aprender</button>
+              <button onClick={generarRetoIA}><span>✦</span> Retos</button>
+              <button onClick={() => cambiarPantalla("estadisticas")}><span>♛</span> Clasificación</button>
+              <button onClick={() => { generarParticipacion(); setPantalla("participar"); }}><span>☏</span> Participa</button>
+              <button onClick={() => cambiarPantalla("chat")}><span>◉</span> Asistente</button>
+            </nav>
+            <button className="sidebar-encourage" onClick={() => cambiarPantalla("logros")}><b>✦</b><span>¡Tú puedes<br />lograrlo!</span></button>
+          </aside>
 
-          <button className="pet-panel" onClick={() => cambiarPantalla("mascota")}>
-            <span className="pet-face">🐾</span>
-            <span>
-              <strong>{mascota.nombre}</strong>
-              Energía {mascota.energia}% · Racha {racha}
-            </span>
-          </button>
+          <main className="tknow-content">
+            <header className="tknow-header">
+              <button className="mobile-menu-button" aria-label="Abrir menú">☰</button>
+              <div className="tknow-wordmark"><strong>TKNOW<span>+</span></strong><small>Explora · Aprende · Evoluciona</small></div>
+              <div className="resource-row" aria-label="Recursos del jugador">
+                <button onClick={() => cambiarPantalla("estadisticas")}><b>★</b><span>XP<strong>{xp.toLocaleString()}</strong></span></button>
+                <button onClick={() => setResultado("¡Racha activa! Sigue así para mantenerla.")}><b>♨</b><span>Racha<strong>{racha} días</strong></span></button>
+                <button onClick={recargarVidas}><b>♥</b><span>Vidas<strong>{vidasVista}</strong></span></button>
+                <button onClick={() => cambiarPantalla("tienda")}><b>●</b><span>Monedas<strong>{monedasVista}</strong></span></button>
+                <button onClick={() => cambiarPantalla("estadisticas")}><b>◌</b><span>Progreso<strong>{progreso}%</strong></span></button>
+              </div>
+            </header>
 
-          <div className="xp-box" aria-label="Progreso de experiencia">
-            <div className="xp-header">
-              <span>⭐ Experiencia</span>
-              <strong>{xp}/200 XP</strong>
-            </div>
-            <div className="xp-bar">
-              <div className="xp-fill" style={{ width: `${Math.min(100, (xp / 200) * 100)}%` }}></div>
-            </div>
-          </div>
+            <section className="tknow-hero">
+              <div className="hero-copy"><span className="hero-kicker">SEÑAL DE TKNOW+</span><h1>¡Hola, {jugador.split(" ")[0]}!</h1><p>Cada pequeño paso te acerca a tus grandes metas.</p><button className="hero-cta" onClick={() => abrirNivel(nivelActual)}>Continuar misión <span>→</span></button></div>
+              <div className="hero-orbit" aria-label="Mascota Tiko"><div className="hero-planet">✦</div><div className="hero-mascot">◡<small>•ᴗ•</small></div><i>✦</i><em>✦</em></div>
+              <div className="hero-note">★ Sigue aprendiendo,<br />participando<br />y ganando!</div>
+            </section>
 
-          <div className="mission-strip">
-            <span>Ruta {progreso}%</span>
-            <span>{completados}/{niveles.length} niveles</span>
-            <span>{misiones.filter((mision) => mision.activo).length}/{misiones.length} logros</span>
-          </div>
+            <section className="feature-grid" aria-label="Accesos principales">
+              <button className="feature-card learn" onClick={() => cambiarPantalla("mapa")}><span className="feature-icon">▤</span><span><strong>APRENDER</strong><small>Lecciones y actividades para aprender nuevos temas.</small></span><b>→</b></button>
+              <button className="feature-card challenges" onClick={generarRetoIA}><span className="feature-icon">◎</span><span><strong>RETOS</strong><small>Completa desafíos y preguntas para ganar XP.</small></span><b>→</b></button>
+              <button className="feature-card ranking" onClick={() => cambiarPantalla("estadisticas")}><span className="feature-icon">♛</span><span><strong>CLASIFICACIÓN</strong><small>Mira tus puntos y logros.</small></span><b>→</b></button>
+              <button className="feature-card participate" onClick={() => { generarParticipacion(); setPantalla("participar"); }}><span className="feature-icon">☏</span><span><strong>PARTICIPA</strong><small>Hazte escuchar, cuenta tu opinión.</small></span><b>→</b></button>
+              <button className="feature-card assistant" onClick={() => cambiarPantalla("chat")}><span className="feature-icon">◉</span><span><strong>ASISTENTE</strong><small>Recordatorios de tareas, trabajos y actividades.</small></span><b>→</b></button>
+            </section>
 
-          <div className="story-banner">
-            <span className="story-badge">Núcleo del conocimiento</span>
-            <strong>{nivel.titulo}: misión activa</strong>
-            <p>{historiaActual}</p>
-          </div>
-
-          <div className="event-map-card">
-            <div className="section-header">
-              <strong>Evento del mapa</strong>
-              <span>{eventoMapa.icono} {eventoMapa.titulo}</span>
-            </div>
-            <p>{eventoMapa.texto}</p>
-            <div className="event-card-actions">
-              <button className="tool-btn" onClick={reclamarEventoMapa}>Reclamar bonus</button>
-            </div>
-          </div>
-
-          <div className="daily-missions-card">
-            <div className="section-header">
-              <strong>Misiones diarias</strong>
-              <span>{misionesDiarias.filter((mision) => mision.completado).length}/{misionesDiarias.length}</span>
-            </div>
-            <div className="daily-list">
-              {misionesDiarias.map((mision) => (
-                <div key={mision.id} className={`daily-mission ${mision.completado ? "done" : ""}`}>
-                  <span>{mision.completado ? "✅" : "◻️"}</span>
-                  <strong>{mision.titulo}</strong>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="routes-card">
-            <div className="section-header">
-              <strong>Rutas de conocimiento</strong>
-              <span>Conexiones</span>
-            </div>
-            <div className="route-list">
-              {rutasConocimiento.map((ruta) => (
-                <div key={ruta.nombre} className="route-item">
-                  <strong>{ruta.nombre}</strong>
-                  <small>{ruta.descripcion}</small>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="dominio-card">
-            <div className="section-header">
-              <strong>Dominio</strong>
-              <span>{dominioPorTema.length ? "Tu progreso" : "Sin datos aún"}</span>
-            </div>
-            <div className="dominio-list">
-              {dominioPorTema.length === 0 ? (
-                <span className="empty-state">Completa una misión para ver tu dominio por tema.</span>
-              ) : (
-                dominioPorTema.slice(0, 3).map(({ tema, porcentaje, estado }) => (
-                  <div key={tema} className="dominio-row">
-                    <div>
-                      <strong>{tema}</strong>
-                      <small>{estado}</small>
-                    </div>
-                    <span>{porcentaje}%</span>
-                  </div>
-                ))
-              )}
-            </div>
-          </div>
-
-          <div className="participation-quick">
-            <div>
-              <strong>Participación activa</strong>
-              <span>{nivelParticipacion} · {participaciones} participaciones</span>
-            </div>
-            <button className="tool-btn" onClick={() => {
-              generarParticipacion();
-              setPantalla("participar");
-            }}>Participar</button>
-          </div>
-
-          <div className="ai-coach">
-            <div>
-              <strong>IA TKNOW recomienda {recomendacionIA.tema}</strong>
-              <span>Detecté que puedes practicar con una actividad tipo {recomendacionIA.tipo}.</span>
-            </div>
-            <button className="tool-btn" onClick={generarRetoIA}>Crear reto</button>
-          </div>
-
-          <div className="appearance-card" aria-label="Personalizar apariencia">
-            <div>
-              <strong>Mostrar como antes, a tu estilo</strong>
-              <span>Color {temaActivo.nombre} · Letra {apariencia.tamanoLetra}%</span>
-            </div>
-            <div className="color-dots">
-              {temasApariencia.map((tema) => (
-                <button
-                  key={tema.id}
-                  className={`color-dot ${tema.id === apariencia.tema ? "active" : ""}`}
-                  style={{ background: tema.color }}
-                  onClick={() => setApariencia((actual) => ({ ...actual, tema: tema.id }))}
-                  aria-label={`Usar color ${tema.nombre}`}
-                />
-              ))}
-            </div>
-            <label className="font-slider">
-              <span>Tamaño de letra</span>
-              <input
-                type="range"
-                min="90"
-                max="118"
-                step="2"
-                value={apariencia.tamanoLetra}
-                onChange={(event) => setApariencia((actual) => ({ ...actual, tamanoLetra: Number(event.target.value) }))}
-              />
-            </label>
-          </div>
-
-          <h1 className="titulo mapa-title">Galaxia TKNOW</h1>
-
-          <div className="mapa" aria-label="Mapa de niveles">
-            {niveles.map((item) => {
-              const bloqueado = item.id > 1 && !nivelesCompletados.includes(item.id - 1);
-              const completado = nivelesCompletados.includes(item.id);
-
-              return (
-              <button
-                key={item.id}
-                className={`planeta planeta${item.id} ${bloqueado ? "locked" : ""} ${completado ? "done" : ""}`}
-                onClick={() => abrirNivel(item.id)}
-              >
-                <span>{item.icono}</span>
-                <strong>{item.titulo}</strong>
-                <small>{bloqueado ? "Bloqueado" : completado ? "Completado" : `Nivel ${item.id}`}</small>
-              </button>
-              );
-            })}
-          </div>
-
-          {resultado && <p className="mensaje">{resultado}</p>}
-
-          <div className="bottom-menu">
-            <button className="mini-button" onClick={iniciarTorneo}>
-              🏁
-              <span>Torneo</span>
-            </button>
-            <button className="mini-button" onClick={generarRetoIA}>
-              🤖
-              <span>IA</span>
-            </button>
-            <button className="mini-button" onClick={abrirArcade}>
-              🎡
-              <span>Juegos</span>
-            </button>
-            <button className="mini-button" onClick={() => {
-              generarParticipacion();
-              setPantalla("participar");
-            }}>
-              🗣️
-              <span>Participar</span>
-            </button>
-            <button className="mini-button" onClick={() => cambiarPantalla("chat")}>
-              💬
-              <span>Chat</span>
-            </button>
-            <button className="mini-button" onClick={() => cambiarPantalla("tienda")}>
-              🛒
-              <span>Tienda</span>
-            </button>
-            <button className="mini-button" onClick={() => cambiarPantalla("logros")}>
-              🏆
-              <span>Logros</span>
-            </button>
-            <button className="mini-button" onClick={() => cambiarPantalla("ajustes")}>
-              ⚙️
-              <span>Ajustes</span>
-            </button>
-            <button className="mini-button" onClick={() => cambiarPantalla("calendario")}>
-              📅
-              <span>Agenda</span>
-            </button>
-            <button className="mini-button" onClick={() => cambiarPantalla("estadisticas")}>
-              📊
-              <span>Stats</span>
-            </button>
-          </div>
-
-          <div className="reports-panel">
-            <h2>Últimos informes</h2>
-            <button onClick={() => cambiarPantalla("estadisticas")}>Sistema nervioso · {precision}%</button>
-            <button onClick={() => cambiarPantalla("estadisticas")}>Ruta de niveles · {completados}/{niveles.length}</button>
-            <button onClick={() => cambiarPantalla("estadisticas")}>Racha activa · {racha}</button>
-            <button className="report-link" onClick={() => cambiarPantalla("estadisticas")}>Ver todos</button>
-          </div>
+            <section className="tknow-lower-grid">
+              <div className="achievements-strip"><div className="section-title"><strong>Tus logros</strong><button onClick={() => cambiarPantalla("logros")}>Ver todos →</button></div><div className="badge-row"><button onClick={() => cambiarPantalla("logros")}><span>🚀</span><small>Primer paso</small></button><button onClick={() => cambiarPantalla("logros")}><span>▤</span><small>Buen estudiante</small></button><button onClick={() => cambiarPantalla("logros")}><span>★</span><small>Participativo</small></button><button onClick={() => cambiarPantalla("logros")}><span>♛</span><small>Constancia</small></button><button onClick={() => cambiarPantalla("logros")}><span>◌</span><small>Explorador</small></button></div></div>
+              <div className="mission-widget"><div className="section-title"><strong>Misiones de hoy</strong><span>{misionesDiarias.filter((mision) => mision.completado).length}/{misionesDiarias.length}</span></div>{misionesDiarias.slice(0, 3).map((mision) => <div key={mision.id} className={mision.completado ? "mission-done" : ""}><span>{mision.completado ? "✓" : "○"}</span>{mision.titulo}</div>)}</div>
+            </section>
+          </main>
         </div>
       )}
 
